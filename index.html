@@ -1001,6 +1001,7 @@ html:not(.kn) .kn-only{display:none!important}
   <details class="news" id="news" open>
     <summary><span class="eyebrow">Mới cập nhật</span><span class="news-sum" id="newsSum"></span></summary>
     <ol class="news-l">
+      <li data-d="21/12/2026"><time>21/12/2026</time><div><b>Tạo PO trên Cloud:</b> thêm 4 bước đặt dưới 5 mã, đặt nhiều mã bằng file, xác nhận và gửi NCC. <a href="#taoPO" data-go>Xem</a></div></li>
       <li data-d="21/12/2026"><time>21/12/2026</time><div><b>Tab Tiện ích mới:</b> mốc giờ hôm nay, lịch việc theo tháng, đếm tiền & kết ca, doanh thu ngày còn thiếu, kiểm hạn sử dụng khi nhận hàng. <a href="#tl-clock">Mở</a></div></li>
       <li data-d="21/12/2026"><time>21/12/2026</time><div><b>Đêm kiểm kê từng bước</b> và <b>Staff Voucher Quý 4</b>: phiếu 20.000đ dùng cho hóa đơn từ 200.000đ, phiếu 50.000đ từ 500.000đ. <a href="#p-kkdem" data-go>Đêm kiểm kê</a> · <a href="#p-s17" data-go>Staff Voucher</a></div></li>
       <li data-d="16/12/2026"><time>16/12/2026</time><div><b>Tìm kiếm mới:</b> câu trả lời đúng nhất hiện lên đầu, bấm để mở đúng chỗ. Thêm danh sách 7 CAT kiểm bằng tem PC. <a href="#kkTemPC">Xem</a></div></li>
@@ -2575,13 +2576,24 @@ Cảm ơn anh/chị.</div></div>
     <div class="card"><h6>Theo loại hàng</h6><ul><li><b>Hàng mua đứt:</b> có PO.</li><li><b>Hàng ký gửi:</b> không có PO, chỉ xác nhận số kiện, không nhận chi tiết.</li><li><b>Hàng Sampling/khuyến mãi:</b> chụp ảnh làm bằng chứng.</li></ul></div>
   </div>
 </section>
-<section class="s" id="p-s04" data-kw="handover list delivedoc nb delivery documents portal upload chung tu goc gui van phong purad dia chi lotte mart phu tho alive checking">
-  <div class="s-head"><span class="s-num">24</span><div><h3>Làm Payment & tạo PO <span class="tag">Cloud: Compact Light</span></h3><p>Phân loại Alive/Checking, 3 bước trên Cloud, lưu chứng từ và checklist tự kiểm.</p><div class="who"><span class="r a">Admin</span> làm Payment, scan, up Portal · <span class="r c">Admin Chief</span> recheck & gửi văn phòng</div></div></div>
+<section class="s" id="p-s04" data-kw="tao po dat hang register on list order unit import csv approve po handover list delivedoc nb delivery documents portal upload chung tu goc gui van phong purad dia chi lotte mart phu tho alive checking">
+  <div class="s-head"><span class="s-num">24</span><div><h3>Làm Payment & tạo PO <span class="tag">Cloud: Compact Light</span></h3><p>Tạo PO, phân loại Alive/Checking, 3 bước trên Cloud, lưu chứng từ và checklist tự kiểm.</p><div class="who"><span class="r a">Admin</span> làm Payment, scan, up Portal · <span class="r c">Admin Chief</span> recheck & gửi văn phòng</div></div></div>
   <dl class="facts">
     <div><dt>Bộ chứng từ đủ</dt><dd>PO · Hóa đơn · Phiếu giao hàng</dd></div>
     <div><dt>Ngưỡng lệch giá</dt><dd>≤ 500đ vẫn tính Alive</dd></div>
     <div><dt>Đặt tên file scan</dt><dd class="mono" style="background:none;padding:0">1016.yyyymmdd.mãNCC.PO.sốPO</dd></div>
   </dl>
+
+  <h5 id="taoPO">Tạo PO trên Cloud (trước khi nhận hàng)</h5>
+  <div class="tw"><table>
+    <thead><tr><th>Bước</th><th>Cách làm</th></tr></thead>
+    <tbody>
+      <tr><td class="k" style="white-space:normal">1 · Đặt dưới 5 mã</td><td>Chọn mã cửa hàng → mã NCC → <b>Search</b> → <b>Register on list</b> → bấm bút chì sửa số lượng từng mã → <b>Update</b>. Tìm mã nhanh: Ctrl+F, gõ 4 số cuối barcode.</td></tr>
+      <tr><td class="k" style="white-space:normal">2 · Đặt nhiều mã</td><td><b>Register</b> → chọn kho, mã NCC, <b>Search</b> → <b>Export</b> ra CSV → xóa các cột thừa từ cột T → đổi cột barcode về dạng text → dùng VLOOKUP đưa số lượng vào cột <b>Order Unit</b> (cột S) → <b>Import</b> lại file, xác nhận OK.</td></tr>
+      <tr><td class="k" style="white-space:normal">3 · Xác nhận đặt hàng</td><td>Chọn mã cửa hàng → ngày tạo PO → <b>Search</b> → <b>Create</b>; đơn chưa Create vẫn lưu nháp. <b>Không chọn</b> "Incidental Costs Necessary".</td></tr>
+      <tr><td class="k" style="white-space:normal">4 · Gửi đơn cho NCC</td><td>Chọn mã cửa hàng, ngày tạo PO → <b>Search</b> → sửa số lượng nếu cần (bút chì) → <b>Update</b> → <b>SM / Sale Chief Approve</b> → <b>Print</b> ra PDF gửi NCC.</td></tr>
+    </tbody>
+  </table></div>
 
   <h5>Toàn trình: từ nhận hàng đến thanh toán NCC</h5>
   <ol class="flow">
